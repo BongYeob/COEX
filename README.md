@@ -84,6 +84,36 @@ gold documents, macro-averaged over the 7 domains.
 LLM outputs served by vLLM are not bit-exact across hardware and versions, so rerunning gives numbers close to, but
 not identical with, those in the paper.
 
+## Results
+
+Per-domain scores of COEX behind Table 1 of the paper. COEX (8B) uses Qwen3-8B-FP8 and COEX (80B) uses
+Qwen3-Next-80B-A3B-Instruct-FP8 for both generation and reranking. Avg. is the macro average over domains.
+Baseline comparisons are in Table 1 of the paper.
+
+#### BRIGHT (nDCG@10)
+
+| Method | Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Leet. | Pony | AoPS | TheoQ. | TheoT. | Avg. |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BM25 | 18.7 | 27.2 | 14.9 | 12.5 | 13.6 | 18.4 | 15.0 | 24.4 | 7.9 | 6.2 | 10.4 | 4.9 | 14.5 |
+| COEX (8B) | 44.2 | 38.4 | 23.6 | 33.4 | 27.1 | 22.1 | 38.0 | 14.6 | 17.4 | 5.2 | 29.6 | 45.2 | 28.2 |
+| COEX (80B) | 58.9 | 51.9 | 38.6 | 42.3 | 39.2 | 36.0 | 42.1 | 18.1 | 19.5 | 9.8 | 38.7 | 45.0 | 36.7 |
+
+#### BRIGHT-Pro (α-nDCG@10)
+
+| Method | Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Avg. |
+|---|---|---|---|---|---|---|---|---|
+| BM25 | 36.4 | 42.7 | 34.3 | 26.4 | 33.6 | 34.4 | 34.1 | 34.6 |
+| COEX (8B) | 60.7 | 60.6 | 45.1 | 51.0 | 51.6 | 53.7 | 49.7 | 53.2 |
+| COEX (80B) | 77.0 | 73.1 | 64.7 | 65.6 | 63.4 | 69.9 | 64.6 | 68.3 |
+
+#### BRIGHT-Pro (A-Recall@10)
+
+| Method | Bio. | Earth. | Econ. | Psy. | Rob. | Stack. | Sus. | Avg. |
+|---|---|---|---|---|---|---|---|---|
+| BM25 | 45.3 | 50.7 | 42.9 | 33.0 | 38.2 | 44.1 | 41.3 | 42.2 |
+| COEX (8B) | 68.3 | 69.7 | 54.0 | 54.9 | 56.4 | 61.3 | 57.0 | 60.2 |
+| COEX (80B) | 87.9 | 82.2 | 74.0 | 73.4 | 72.6 | 77.9 | 74.6 | 77.5 |
+
 ## Acknowledgements
 
 BRIGHT and BRIGHT-Pro are used under their licenses (CC BY 4.0). The reranking prompt and the document-graph format
