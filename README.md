@@ -31,7 +31,7 @@ git clone https://github.com/yale-nlp/Bright-Pro.git external/Bright-Pro   # off
 
 **Data.** BRIGHT and BRIGHT-Pro are loaded from the Hugging Face Hub (`xlangai/BRIGHT`, `yale-nlp/Bright-Pro`).
 The revisions are pinned in `coex/data.py`. `xlangai/BRIGHT` was updated on 2026-11-07 (corrected relevance labels
-in biology, earth_science, robotics and stackoverflow); the paper uses the earlier revision `3066d29`.
+in biology, earth_science, robotics and stackoverflow); all results here use the earlier revision `3066d29`.
 
 **Document kNN graphs.** The kNN fill uses document graphs with 16 neighbours per document built from
 Qwen3-Embedding-4B embeddings (exact cosine), in the format released by GAREN.
@@ -82,13 +82,12 @@ BRIGHT-Pro: alpha-nDCG@10 (alpha = 0.5) and A-Recall@10 with the official BRIGHT
 gold documents, macro-averaged over the 7 domains.
 
 LLM outputs served by vLLM are not bit-exact across hardware and versions, so rerunning gives numbers close to, but
-not identical with, those in the paper.
+not identical with, those in Results below.
 
 ## Results
 
-Per-domain scores of COEX behind Table 1 of the paper. COEX (8B) uses Qwen3-8B-FP8 and COEX (80B) uses
+Per-domain scores of COEX on BRIGHT and BRIGHT-Pro. COEX (8B) uses Qwen3-8B-FP8 and COEX (80B) uses
 Qwen3-Next-80B-A3B-Instruct-FP8 for both generation and reranking. Avg. is the macro average over domains.
-Baseline comparisons are in Table 1 of the paper.
 
 #### BRIGHT (nDCG@10)
 

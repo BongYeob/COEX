@@ -3,9 +3,9 @@
 A task name with the prefix ``bp_`` (e.g. ``bp_biology``) refers to the BRIGHT-Pro subset of that domain.
 Returns documents [{"id", "content"}] and queries [{"id", "query", "gold", "excluded"}].
 
-Dataset revisions are pinned to the versions used in the paper. Note that xlangai/BRIGHT was updated on
-2026-11-07 (relevance labels of biology, earth_science, robotics and stackoverflow corrected); all results in
-the paper use the earlier revision below.
+Dataset revisions are pinned to the versions used for the reported results. Note that xlangai/BRIGHT was updated on
+2026-11-07 (relevance labels of biology, earth_science, robotics and stackoverflow corrected); all reported
+results use the earlier revision below.
 """
 from datasets import load_dataset
 
